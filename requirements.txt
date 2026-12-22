@@ -1,2 +1,3 @@
 psycopg[binary]
 databricks-sql-connector
+pymongo
