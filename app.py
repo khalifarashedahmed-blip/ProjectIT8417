@@ -1,6 +1,7 @@
 """Event ticketing dashboard: one live app connected to all four databases.
 Run it from the project folder with: .venv\\Scripts\\streamlit run app.py"""
 import sys
+import traceback
 from pathlib import Path
 
 import streamlit as st
@@ -12,6 +13,7 @@ for folder in ("etl", "mongo", "vector"):
     if path not in sys.path:
         sys.path.append(path)
 
+from dashboard.feedback import show_result  # noqa: E402
 from dashboard.theme import apply_theme  # noqa: E402
 
 st.set_page_config(page_title="Event Ticketing", page_icon="🎫", layout="wide")
@@ -22,4 +24,8 @@ page = st.navigation([
     st.Page("dashboard/operational.py", title="Operational data", icon=":material/database:"),
 ])
 apply_theme(page.title)
-page.run()
+try:
+    page.run()
+except Exception:  # any page: a friendly message for the user, the details in the terminal for us
+    traceback.print_exc()
+    show_result(False, "Something went wrong on this page. Please try again.")

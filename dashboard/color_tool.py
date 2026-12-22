@@ -7,6 +7,8 @@ from urllib.parse import urlsplit
 
 import streamlit as st
 
+from dashboard.feedback import play_sound
+
 DESIGN = Path(__file__).resolve().parent / "design"
 COLORS_FILE = DESIGN / "colors.json"
 background = st.components.v2.component("topo_background", js=(DESIGN / "background.js").read_text("utf-8"))
@@ -108,7 +110,12 @@ def color_tool():
             key: st.session_state[f"color_{key}"] for key in ("direction", "flip", "brightness", "lines", "apply_to")}
         save, undo = st.columns(2)
         if save.button("Save", type="primary", width="stretch"):
-            COLORS_FILE.write_text(json.dumps(design, indent=2) + "\n", "utf-8")
-            st.toast("Saved. Every page now uses these colours.")
+            try:
+                COLORS_FILE.write_text(json.dumps(design, indent=2) + "\n", "utf-8")
+                saved = True
+            except OSError:
+                saved = False
+            st.toast(":green[Saved. Every page now uses these colours.]" if saved else ":red[The colours could not be saved.]")
+            play_sound(saved)
         undo.button("Undo", width="stretch", on_click=undo_changes)
     apply_colors(design)

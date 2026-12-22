@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import psycopg
 import streamlit as st
 
+from dashboard.feedback import play_sound, show_box
 from import_events import SECRETS, mongo_db
 from run_etl import fact_summary
 
@@ -59,5 +60,7 @@ for column, (name, purpose, _) in zip(st.columns(2) + st.columns(2), DATABASES):
         st.subheader(name)
         st.write(purpose)
         if name in results:
-            ok, message = results[name]
-            (st.success if ok else st.error)(message)
+            show_box(*results[name])
+
+if results:  # one sound for all four: "perfect" only if every database works
+    play_sound(all(ok for ok, _ in results.values()))
