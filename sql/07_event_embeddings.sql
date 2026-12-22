@@ -1,5 +1,5 @@
 -- Vector database: one embedding (a list of 384 numbers) for each event description.
--- 384 is the output size of our embedding model, BAAI/bge-small-en-v1.5.
+-- 384 is the output size of our embedding model, all-MiniLM-L6-v2.
 -- Safe to re-run: existing objects are skipped.
 
 CREATE EXTENSION IF NOT EXISTS vector WITH SCHEMA extensions;

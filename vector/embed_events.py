@@ -1,6 +1,6 @@
 """Flow 5 (PostgreSQL -> pgvector): turn every event description into an embedding.
 Run sql/07_event_embeddings.sql once before this.
-The model is free and runs on this PC. It is downloaded on the first run (about 70 MB)."""
+The model is free and runs on this PC. It is downloaded on the first run (about 90 MB)."""
 import tomllib
 from pathlib import Path
 
@@ -9,7 +9,7 @@ from fastembed import TextEmbedding
 
 ROOT = Path(__file__).resolve().parent.parent
 SECRETS = tomllib.load(open(ROOT / ".streamlit" / "secrets.toml", "rb"))
-MODEL_NAME = "BAAI/bge-small-en-v1.5"  # gives 384 numbers for each text
+MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"  # gives 384 numbers for each text
 
 
 def to_pgvector(numbers):
