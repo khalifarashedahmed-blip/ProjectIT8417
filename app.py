@@ -23,6 +23,7 @@ page = st.navigation([
     st.Page("dashboard/home.py", title="Home", icon=":material/home:", default=True),
     st.Page("dashboard/operational.py", title="Operational data", icon=":material/database:"),
     st.Page("dashboard/search.py", title="Find events", icon=":material/search:"),
+    st.Page("dashboard/warehouse.py", title="Sales warehouse", icon=":material/bar_chart:"),
 ])
 apply_theme(page.title)
 try:

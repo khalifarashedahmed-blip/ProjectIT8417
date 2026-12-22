@@ -13,7 +13,7 @@ Every run rebuilds every table with `CREATE OR REPLACE TABLE`:
 | staging | Rebuilt from bronze (cleansing, deduplication, reconciliation re-applied) |
 | gold | Rebuilt from staging (dimensions first, then the fact table) |
 
-**Why full refresh:** the source data is small (under 1,000 rows per table), so a full rebuild takes well under a minute.
+**Why full refresh:** the source data is small (under 1,000 rows per table), so a full rebuild takes about a minute.
 It is also the simplest correct option: deletes and updates in PostgreSQL are picked up automatically, and running it twice gives the same result (idempotent).
 
 ## When

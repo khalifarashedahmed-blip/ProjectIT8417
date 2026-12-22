@@ -20,7 +20,9 @@ SELECT CAST(date_format(d, 'yyyyMMdd') AS INT) AS date_key,      -- e.g. 2025112
 FROM (
     SELECT explode(sequence(
         make_date((SELECT year(min(sale_date)) FROM workspace.staging.stg_ticket_sale), 1, 1),
-        make_date((SELECT year(max(event_date)) FROM workspace.staging.stg_event), 12, 31),
+        -- the last year with an event or a sale, whichever is later (tickets can be sold after the last event)
+        make_date(greatest((SELECT year(max(event_date)) FROM workspace.staging.stg_event),
+                           (SELECT year(max(sale_date))  FROM workspace.staging.stg_ticket_sale)), 12, 31),
         INTERVAL 1 DAY)) AS d
 );
 
