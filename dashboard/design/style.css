@@ -32,8 +32,8 @@ body, .stApp, .stAppHeader { background: transparent !important; }
 [class*="st-key-card"]:hover { border-color: var(--accent); box-shadow: 0 10px 34px color-mix(in srgb, var(--accent) 20%, transparent); }
 
 /* Dark text on the bright button, so it is easy to read */
-[data-testid="stBaseButton-primary"] { color: #14060f; background: var(--accent); border-color: var(--accent); font-weight: 600; }
-[data-testid="stBaseButton-primary"]:hover { color: #14060f; background: color-mix(in srgb, var(--accent) 80%, white); }
+[data-testid^="stBaseButton-primary"] { color: #14060f; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+[data-testid^="stBaseButton-primary"]:hover { color: #14060f; background: color-mix(in srgb, var(--accent) 80%, white); }
 [data-testid="stMetricValue"] { font-family: Anton, sans-serif; color: var(--accent); }
 [data-testid="stDataFrame"] { background-color: var(--night); }
 

@@ -22,6 +22,7 @@ st.set_page_config(page_title="Event Ticketing", page_icon="🎫", layout="wide"
 page = st.navigation([
     st.Page("dashboard/home.py", title="Home", icon=":material/home:", default=True),
     st.Page("dashboard/operational.py", title="Operational data", icon=":material/database:"),
+    st.Page("dashboard/search.py", title="Find events", icon=":material/search:"),
 ])
 apply_theme(page.title)
 try:
