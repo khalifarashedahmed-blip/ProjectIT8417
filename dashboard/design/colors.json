@@ -1,0 +1,12 @@
+{
+  "mode": "Two",
+  "colors": [
+    "#262671",
+    "#4a0e58"
+  ],
+  "direction": "Flowing",
+  "flip": false,
+  "brightness": 100,
+  "lines": "Light",
+  "apply_to": "Background"
+}

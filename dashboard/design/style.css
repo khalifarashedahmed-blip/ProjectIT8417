@@ -1,0 +1,53 @@
+/* Colours and fonts are in .streamlit/config.toml. This file only adds what Streamlit has no setting for. */
+/* --night, --card and --accent come from color_tool.py */
+html { --text: #f9f2f5; --border: color-mix(in srgb, var(--accent) 28%, transparent); background: var(--night); }
+body, .stApp, .stAppHeader { background: transparent !important; }
+[class*="st-key-design"] { position: absolute; height: 0; overflow: hidden; }
+
+#topo-background { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+#topo-toggle {
+  position: fixed; left: 16px; bottom: 16px; z-index: 999995; padding: 6px 12px;
+  font: 500 13px Archivo, sans-serif; color: var(--text); background: var(--night); border: 1px solid var(--border);
+  border-radius: 8px; cursor: pointer;
+}
+#topo-toggle:hover { color: var(--text); border-color: var(--accent); }
+
+/* Page: a dark panel keeps the text readable on the bright gradient */
+.stMainBlockContainer {
+  width: calc(100% - 5rem); max-width: 1400px; margin: 4.5rem auto 3rem; padding: 2.5rem;
+  background: color-mix(in srgb, var(--night) 76%, transparent); border: 1px solid var(--border); border-radius: 18px;
+}
+.stApp h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.05; text-transform: uppercase; letter-spacing: 0.01em; }
+.stApp h3 { letter-spacing: 0.02em; }
+[data-testid="stSidebar"] { background: color-mix(in srgb, var(--night) 82%, transparent); border-right: 1px solid var(--border); }
+
+[data-testid="stSidebarContent"] { padding-bottom: 4rem; }   /* room for the pause button */
+
+/* Cards: any st.container whose key starts with "card" */
+[class*="st-key-card"] {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--card) 75%, transparent), color-mix(in srgb, var(--night) 70%, transparent) 75%);
+  border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+[class*="st-key-card"]:hover { border-color: var(--accent); box-shadow: 0 10px 34px color-mix(in srgb, var(--accent) 20%, transparent); }
+
+/* Dark text on the bright button, so it is easy to read */
+[data-testid="stBaseButton-primary"] { color: #14060f; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+[data-testid="stBaseButton-primary"]:hover { color: #14060f; background: color-mix(in srgb, var(--accent) 80%, white); }
+[data-testid="stMetricValue"] { font-family: Anton, sans-serif; color: var(--accent); }
+[data-testid="stDataFrame"] { background-color: var(--night); }
+
+/* Intro */
+#intro { position: fixed; inset: 0; z-index: 1000000; overflow: hidden; background: var(--night); color: var(--text); }
+#intro .stage { position: absolute; inset: -40px; filter: blur(9px) saturate(1.15); }
+#intro .stage > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#intro .shade { position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--night) 70%, transparent), color-mix(in srgb, var(--card) 55%, transparent) 60%, color-mix(in srgb, var(--accent) 30%, transparent)); }
+#intro .title { position: absolute; inset: 0; display: grid; align-content: center; padding: 0 5vw; }
+#intro .line { overflow: hidden; font: 400 min(21vw, 41vh)/1.08 Anton, Impact, sans-serif; white-space: nowrap; }
+#intro .line span { display: inline-block; }
+#intro p { margin: 1.4rem 0 0; font: 500 clamp(1rem, 1.7vw, 1.5rem) Archivo, sans-serif; }
+#intro button {
+  position: absolute; right: 24px; bottom: 24px; padding: 8px 16px; font: 500 15px Archivo, sans-serif;
+  color: var(--text); background: color-mix(in srgb, var(--night) 70%, transparent); border: 1px solid var(--accent); border-radius: 8px; cursor: pointer;
+}
+#intro button:focus-visible, #topo-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

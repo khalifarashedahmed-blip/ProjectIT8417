@@ -1,0 +1,22 @@
+# The look of every page. No secrets here: those are in secrets.toml.
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+primaryColor = "#ff8a7d"
+backgroundColor = "#0d0019"
+secondaryBackgroundColor = "#1f1238"
+textColor = "#f9eef6"
+linkColor = "#ffb0a6"
+borderColor = "#4d2f63"
+showWidgetBorder = true
+baseRadius = "10px"
+font = "Archivo:https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "Anton:https://fonts.googleapis.com/css2?family=Anton&display=swap, sans-serif"
+headingFontWeights = 400
+chartCategoricalColors = ["#ff8a7d", "#b98be0", "#ffd0a8", "#6fc4c9"]
+blueBackgroundColor = "#2c1a48"
+blueTextColor = "#eadcf7"
+greenBackgroundColor = "#173a30"
+greenTextColor = "#9af0c4"

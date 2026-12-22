@@ -2,3 +2,4 @@ psycopg[binary]
 databricks-sql-connector
 pymongo
 fastembed
+streamlit
