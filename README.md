@@ -5,7 +5,7 @@ Their data is stored in four databases. One dashboard shows everything.
 
 **Open the dashboard:** https://projectit8417-eg3bzpifm6trggqnh3kl55.streamlit.app/
 
-You need an access code. The code and all the passwords are in our **Configuration Notes** file.
+You need an access code. The code and all the logins are in a second README file, **README - Tutor Access**.
 We send that file only to the tutor. It is not on GitHub, because everyone can see this page.
 
 ## Our group
@@ -14,7 +14,7 @@ We send that file only to the tutor. It is not on GitHub, because everyone can s
 |---|---|
 | Khalifa Alhashel | PostgreSQL, pgvector search, dashboard design, Home, Operational data and Find events pages |
 | Ahmed Abbas | Databricks, Sales warehouse page, Sync now, online version |
-| Rashed Ramadhan | MongoDB, Reviews page, README and Configuration Notes |
+| Rashed Ramadhan | MongoDB, Reviews page and README files |
 
 ## The four databases
 
@@ -27,7 +27,7 @@ We send that file only to the tutor. It is not on GitHub, because everyone can s
 
 ## How to open each database
 
-All the emails and passwords are in the Configuration Notes. We made these accounts only for this project.
+All the emails and passwords are in the Tutor Access file. We made these accounts only for this project.
 
 ### 1. PostgreSQL
 1. Open https://supabase.com and sign in with our project account.
@@ -41,7 +41,7 @@ SELECT event_name, event_date, review_count, avg_rating FROM citywide_events.eve
 More queries are in `sql/05_crud_and_queries.sql`.
 
 ### 2. Databricks
-1. Open the Databricks link from the Configuration Notes and sign in with our project account.
+1. Open the Databricks link from the Tutor Access file and sign in with our project account.
 2. Click **SQL Editor**. The first query can be slow, because the warehouse must start.
 3. Look at the three schemas in `workspace`: `bronze`, `staging` and `gold`.
 4. Try this query:
@@ -100,7 +100,7 @@ If the page says the app is sleeping, click the button to wake it up and wait a 
 | 4 | MongoDB | PostgreSQL (review totals) | `mongo/sync_to_postgres.py` |
 | 5 | PostgreSQL | pgvector | `vector/embed_events.py` |
 | 6 | pgvector | PostgreSQL (add price, date, venue) | `vector/search_events.py` |
-| 7 | Databricks | Dashboard | `dashboard/warehouse.py` |
+| 7 | All four databases | Dashboard | `app.py` and the `dashboard` folder |
 
 ## Folders
 
@@ -125,7 +125,7 @@ python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 ```
 
-3. Make a file called `.streamlit\secrets.toml`. The Configuration Notes show what to write in it.
+3. Make a file called `.streamlit\secrets.toml`. The Tutor Access file shows what to write in it.
 4. Start the dashboard:
 
 ```
