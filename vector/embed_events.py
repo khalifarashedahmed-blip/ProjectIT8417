@@ -1,14 +1,15 @@
 """Flow 5 (PostgreSQL -> pgvector): turn every event description into an embedding.
 Run sql/07_event_embeddings.sql once before this.
 The model is free and runs on this PC. It is downloaded on the first run (about 90 MB)."""
-import tomllib
+import sys
 from pathlib import Path
 
 import psycopg
 from fastembed import TextEmbedding
 
 ROOT = Path(__file__).resolve().parent.parent
-SECRETS = tomllib.load(open(ROOT / ".streamlit" / "secrets.toml", "rb"))
+sys.path.append(str(ROOT))
+from project_secrets import SECRETS  # noqa: E402
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"  # gives 384 numbers for each text
 
 

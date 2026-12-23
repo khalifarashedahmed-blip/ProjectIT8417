@@ -1,5 +1,5 @@
-psycopg[binary]
-databricks-sql-connector
-pymongo
-fastembed
-streamlit
+psycopg[binary]==3.3.9
+databricks-sql-connector==4.9.0
+pymongo==4.20.3
+fastembed==0.10.0
+streamlit==1.69.0

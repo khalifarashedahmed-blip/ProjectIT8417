@@ -1,14 +1,15 @@
 """Flow 1, part 1 (Extract + Load): copy every PostgreSQL source table into the
 Databricks bronze layer exactly as it is. Every column is stored as STRING:
 bronze is the raw copy, and the typing/cleaning happens later in staging."""
-import tomllib
+import sys
 from pathlib import Path
 
 import psycopg
 from databricks import sql
 
 ROOT = Path(__file__).resolve().parent.parent
-SECRETS = tomllib.load(open(ROOT / ".streamlit" / "secrets.toml", "rb"))
+sys.path.append(str(ROOT))
+from project_secrets import SECRETS  # noqa: E402
 
 SOURCE_TABLES = {
     "citywide_events": ["attendee", "event", "ticket_type", "order_header"],

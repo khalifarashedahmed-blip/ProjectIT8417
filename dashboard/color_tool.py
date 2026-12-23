@@ -3,10 +3,10 @@ The saved colours are in dashboard/design/colors.json and every page uses them."
 import colorsys
 import json
 from pathlib import Path
-from urllib.parse import urlsplit
 
 import streamlit as st
 
+from dashboard.access import is_our_pc
 from dashboard.feedback import play_sound
 
 DESIGN = Path(__file__).resolve().parent / "design"
@@ -53,11 +53,6 @@ def undo_changes():
     st.session_state.color_preset = "My own colours"
 
 
-def is_local():
-    """The tool is only for us on our own PC. Visitors of the online version can't change the design."""
-    return urlsplit(st.context.url or "").hostname in ("localhost", "127.0.0.1")
-
-
 def rgb(color):
     """'#ff0000' becomes [1.0, 0.0, 0.0]"""
     return [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
@@ -85,7 +80,7 @@ def apply_colors(design):
 
 @st.fragment  # changing a colour reruns only this tool, so the page does not reload its data
 def color_tool():
-    if not is_local():
+    if not is_our_pc():                          # visitors of the online version can't change the design
         apply_colors(load_colors())
         return
     if "color_mode" not in st.session_state:

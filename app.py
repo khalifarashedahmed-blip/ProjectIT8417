@@ -13,6 +13,7 @@ for folder in ("etl", "mongo", "vector"):
     if path not in sys.path:
         sys.path.append(path)
 
+from dashboard.access import has_access, is_our_pc  # noqa: E402
 from dashboard.feedback import show_result  # noqa: E402
 from dashboard.theme import apply_theme  # noqa: E402
 
@@ -25,10 +26,11 @@ page = st.navigation([
     st.Page("dashboard/search.py", title="Find events", icon=":material/search:"),
     st.Page("dashboard/warehouse.py", title="Sales warehouse", icon=":material/bar_chart:"),
     st.Page("dashboard/reviews.py", title="Reviews", icon=":material/reviews:"),
-])
+], position="sidebar" if is_our_pc() or st.session_state.get("access_ok") else "hidden")
 apply_theme(page.title)
 try:
-    page.run()
+    if has_access():
+        page.run()
 except Exception:  # any page: a friendly message for the user, the details in the terminal for us
     traceback.print_exc()
     show_result(False, "Something went wrong on this page. Please try again.")

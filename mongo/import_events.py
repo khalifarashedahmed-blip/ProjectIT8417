@@ -1,6 +1,6 @@
 """Flow 2 (Import): copy the core event records from PostgreSQL into MongoDB,
 keeping the same IDs. Reviews and likes are added later, only in MongoDB."""
-import tomllib
+import sys
 from datetime import datetime, time
 from functools import lru_cache
 from pathlib import Path
@@ -9,7 +9,8 @@ import psycopg
 from pymongo import MongoClient, UpdateOne
 
 ROOT = Path(__file__).resolve().parent.parent
-SECRETS = tomllib.load(open(ROOT / ".streamlit" / "secrets.toml", "rb"))
+sys.path.append(str(ROOT))
+from project_secrets import SECRETS  # noqa: E402
 
 
 @lru_cache(maxsize=1)  # connect once and reuse it, the dashboard asks for it on every click

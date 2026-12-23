@@ -3,6 +3,7 @@ passwords.txt
 githubEmails.txt
 .env
 .streamlit/secrets.toml
+.streamlit/cloud_secrets.toml
 
 # python
 __pycache__/
