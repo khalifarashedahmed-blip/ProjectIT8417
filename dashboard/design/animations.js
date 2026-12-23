@@ -71,7 +71,7 @@ function animateNewElements(gsap) {
     fresh.forEach((e) => seen.add(e));
     // A card moves as one piece, so skip the things inside it
     const outer = fresh.filter((e) => !e.parentElement.closest('[class*="st-key-card"]'));
-    if (outer.length) gsap.from(outer, { opacity: 0, y: 26, duration: 0.6, stagger: 0.06, ease: "power3.out", clearProps: "opacity,transform" });
+    if (outer.length) gsap.from(outer, { opacity: 0, y: 26, duration: 0.5, stagger: { amount: Math.min(0.4, outer.length * 0.06) }, ease: "power3.out", clearProps: "opacity,transform" });
   };
   enter();
   new MutationObserver(enter).observe(document.querySelector(".stMain") ?? document.body, { childList: true, subtree: true });

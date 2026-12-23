@@ -40,6 +40,10 @@ body, .stApp, .stAppHeader { background: transparent !important; }
 /* Message boxes: the border fits the design, only the text is green or red */
 [data-testid="stAlertContainer"] { border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
 
+/* The hover box of a chart stays behind when its page closes, so hide it when it is not in use */
+#vg-tooltip-element:not(.visible),
+body:not(:has([data-testid="stVegaLiteChart"])) #vg-tooltip-element { display: none; }
+
 /* Intro */
 #intro { position: fixed; inset: 0; z-index: 1000000; overflow: hidden; background: var(--night); color: var(--text); }
 #intro .stage { position: absolute; inset: -40px; filter: blur(9px) saturate(1.15); }
