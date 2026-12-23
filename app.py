@@ -24,6 +24,7 @@ page = st.navigation([
     st.Page("dashboard/operational.py", title="Operational data", icon=":material/database:"),
     st.Page("dashboard/search.py", title="Find events", icon=":material/search:"),
     st.Page("dashboard/warehouse.py", title="Sales warehouse", icon=":material/bar_chart:"),
+    st.Page("dashboard/reviews.py", title="Reviews", icon=":material/reviews:"),
 ])
 apply_theme(page.title)
 try:

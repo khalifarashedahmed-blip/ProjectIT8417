@@ -2,6 +2,7 @@
 keeping the same IDs. Reviews and likes are added later, only in MongoDB."""
 import tomllib
 from datetime import datetime, time
+from functools import lru_cache
 from pathlib import Path
 
 import psycopg
@@ -11,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SECRETS = tomllib.load(open(ROOT / ".streamlit" / "secrets.toml", "rb"))
 
 
+@lru_cache(maxsize=1)  # connect once and reuse it, the dashboard asks for it on every click
 def mongo_db():
     client = MongoClient(SECRETS["mongodb"]["uri"], serverSelectionTimeoutMS=15000)
     return client["event_ticketing"]
